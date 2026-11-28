@@ -1,0 +1,73 @@
+# Hyrule Masquerade
+
+## Community development
+
+**Open Source — Community Ports Welcome — Reduced Active Maintenance**
+
+These are the existing PixelSage releases, preserved for the community; this publication is not a new gameplay update.
+The currently published Lichii and Longshot packages are our final actively maintained release line for now.
+Community forks, modifications, improvements and recompilation ports are welcome under each file's applicable source license.
+Keep copyright, license and third-party notices intact. Credit and links to PixelSage are appreciated, not extra license conditions.
+Unofficial ports are maintained independently by their authors. PixelSage does not commit to future recompilation or HSML
+compatibility, regular pull-request review, or ongoing support for upstream updates.
+
+> **Released.** Downloads: https://gamebanana.com/mods/744088 · Source · License: MIT + GPL-3.0-or-later parts (see `NOTICE.md`).
+
+A mask quick select: hold D-pad Up and the game's own Quick Select opens as a drawer with the eight masks the Happy Mask Shop has unlocked (Keaton, Skull, Spooky, Bunny Hood, Goron, Zora, Gerudo, Mask of Truth). Aim, release to wear; B cancels; Y = Mask On/Off.
+
+## Platforms
+| Platform | Implementation | Release status |
+|---|---|---|
+| Lichii (Switch 2 emulator, build 177) | AArch64 `subsdk` module + IPS32 patch (`lichii/`) | existing release; reduced maintenance |
+| Longshot (PC recompilation) via the HSML loader | Windows DLL loaded by HSML (`hsml/`) | existing release; reduced maintenance |
+| Hookshot | same HSML DLL (played during development) | no |
+| Triforce, ReLink, other ports | community ports welcome — see `docs/PORTING.md` | no |
+
+## Repository layout
+```
+lichii/            Lichii edition: hm_module.c (selector), hm_input.c (input, shared with HSML), hm_init.c, glue.s, build_lichii.py, tests
+  hhs-buildlib/    copy of the Hyrule HUD Suite Lichii build library (hhs/, registry/) used by build_lichii.py
+hsml/              HSML edition: hm_hsml.c, masquerade-sites.json
+hsml-runtime/      copy of the shared HSML adapter (runtime/, src/core) used to build hsml/
+vendor/codex-2026-11-22/   selector / equipment / input service snapshot (PixelSage work, Codex-assisted)
+src/               read-only HSML probe used during development
+gen/, packages/, mods.json   generated site tables, package templates, build config
+docs/              ARCHITECTURE, HOOKS, PORTING, SOURCE_STATUS, INTERFACE_CONTRACT, findings
+```
+
+## License
+**MIT** for the Lichii edition, `hsml/`, `vendor/`, tools and docs; **GPL-3.0-or-later** for `hsml-runtime/src/core/longshot/host/hhs_core.c` and `hsml-runtime/runtime/include/hos.h` — so the **HSML DLL is GPL-3.0-or-later**. Third-party folders keep their licenses. Details: `NOTICE.md`.
+Credit: please mention "Based on … by PixelSage" and link the GameBanana page and this repository (a request, not a license condition — see `CONTRIBUTING.md`).
+
+## Building at a glance
+| Need | Version used for the published files | Notes |
+|---|---|---|
+| Python | 3.13 (3.10+ works) | `pip install keystone-engine==0.9.2 unicorn zstandard Pillow` (`lichii/requirements.txt`) |
+| llvm-mingw (clang + LLD) | 23.1.5 (the one Longshot 3.0.0's launcher installs) | other versions build working but not byte-identical binaries |
+| Windows PowerShell | 5.1 | HSML build scripts |
+| HSML | 1.3.0 / 2.0.0 | only to *run* the HSML edition (https://gamebanana.com/mods/741559) |
+
+**Game-derived inputs you must provide yourself (never included, never commit them):** from your own legally obtained dump of
+*The Legend of Zelda: Ocarina of Time* (Switch 2, title 0400486024DEC000, update v131072, main Build ID E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348):
+- `text.bin` — the decompressed `.text` segment of `main` (Lichii build)
+- (HSML build: no game input)
+Put them in one folder and point `HHS_ANALYSIS` at it. The builders verify the `.text` fingerprint and every hooked instruction and refuse anything else.
+
+```powershell
+$env:HHS_ANALYSIS   = "<folder with your game-derived inputs>"
+$env:HHS_LLVM_MINGW = "<llvm-mingw root>"          # optional if Longshot's launcher installed one
+python tools/check_env.py                          # checks everything below
+$env:HHS_LICHII_LOAD = "<an empty folder>"   # skip the check against mods installed in your own Lichii
+python lichii\build_lichii.py --release          # writes lichii\release\Hyrule Masquerade v1.0 (Lichii).zip
+powershell -ExecutionPolicy Bypass -File hsml-runtime\runtime\build.ps1 -Config mods.json -Only masquerade -OutRoot build
+```
+Expected results and which published file each build reproduces byte-for-byte: `docs/SOURCE_STATUS.md`. Full details: `BUILDING.md`.
+
+## Documentation
+- `docs/ARCHITECTURE.md` — how the mod works on each platform, shared vs independent components
+- `docs/HOOKS.md` — every game address the mod touches
+- `docs/PORTING.md` — adapting it to another recompilation
+- `docs/SOURCE_STATUS.md` — which source builds which published file, and what has been verified
+- `BUILDING.md`, `INSTALL.md`, `RELEASES.md`, `KNOWN_ISSUES.md`, `CREDITS.md`, `CONTRIBUTING.md`
+
+No game files, decoded executables, other authors' mods or saves are included. Every build reads your own game dump.

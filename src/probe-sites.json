@@ -1,0 +1,7 @@
+{
+  "mod": "Hyrule Masquerade (probe)",
+  "about": "Read-only probe 0.1: the UI manager update f_8342a460 calls f_833ab4c0 at main+0x340A4B4 every frame (return 0x8342A4B8), right after Hyrule Armory's ui-update site. Hooked as a callee for that return address only; the game's call runs first.",
+  "sites": [
+    {"id": "ui-tick", "kind": "call", "at": "0x340A4B4", "target": "0x338B4C0", "host": "hm_rt_frame"}
+  ]
+}

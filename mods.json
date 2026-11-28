@@ -1,0 +1,61 @@
+{
+    "about": "Hyrule Masquerade recomp (HSML) builds, with the Hyrule HUD Suite runtime tools (native/runtime/build.ps1 -Config this file). cfg: paths are relative to this file; src:/rt: are the suite's.",
+    "mods": [
+        {
+            "id": "masq-probe",
+            "name": "Hyrule Masquerade Probe",
+            "version": "0.1",
+            "dll": "HyruleMasqueradeProbe.dll",
+            "stub_all_sources": true,
+            "sources": [
+                "cfg:src/hm_rt_probe.c",
+                "cfg:vendor/codex-2026-11-22/src/game/hm_equipment.c",
+                "cfg:vendor/codex-2026-11-22/src/native/hm_native_game.c",
+                "src:core/longshot/host/hhs_core.c",
+                "cfg:vendor/codex-2026-11-22/src/shared/hm_selector.c"
+            ],
+            "include": [
+                "cfg:vendor/codex-2026-11-22/src/native",
+                "cfg:vendor/codex-2026-11-22/src/game",
+                "cfg:vendor/codex-2026-11-22/src/game/generated",
+                "cfg:vendor/codex-2026-11-22/src/shared",
+                "src:core/longshot/host"
+            ],
+            "sites": [
+                "cfg:src/probe-sites.json"
+            ],
+            "variants": [
+                {
+                    "id": "standard",
+                    "label": "Standard"
+                }
+            ]
+        },
+        {
+            "id": "masquerade",
+            "name": "Hyrule Masquerade",
+            "version": "1.0",
+            "dll": "HyruleMasquerade.dll",
+            "stub_all_sources": true,
+            "sources": [
+                "cfg:hsml/hm_hsml.c",
+                "cfg:lichii/hm_input.c",
+                "src:core/longshot/host/hhs_core.c",
+                "src:core/longshot/host/hhs_notify.c"
+            ],
+            "include": [
+                "cfg:lichii",
+                "src:core/longshot/host"
+            ],
+            "sites": [
+                "cfg:hsml/masquerade-sites.json"
+            ],
+            "variants": [
+                {
+                    "id": "standard",
+                    "label": "Standard"
+                }
+            ]
+        }
+    ]
+}

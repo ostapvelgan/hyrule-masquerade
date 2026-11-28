@@ -1,0 +1,90 @@
+{
+    "build": "masquerade",
+    "display_version": "1.0",
+    "license_statement": [
+        "Hyrule Masquerade v1.0 (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
+        "",
+        "Licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0):",
+        "    https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "Research reference: ripDZL's Mask Menu Unlock (OOT-Remake-Mods) was studied to learn which of the game's own routines add a",
+        "mask to the inventory. No code, data, patch or artwork from it is included or reproduced.",
+        "Third-party components below keep their own licenses. HSML is installed separately and is not part of this package."
+    ],
+    "third_party": [
+        {
+            "name": "hsml.h, the HSML API header (Clausioporosis)",
+            "license": "MIT",
+            "notice_file": "rt:third_party/hsml/LICENSE",
+            "notice": "Used unmodified (from HSML 1.2.0's source) to build the DLL. HSML is a separate program by Clausioporosis (ClaudioSchmidt), https://gamebanana.com/mods/741559: it is not part of this package and this package is not part of HSML. Install HSML from its own release; the Hyrule HUD Suite Manager can do that for you. HSML's license follows."
+        }
+    ],
+    "package": {
+        "schema": "hhs-package/1",
+        "id": "pixelsage.hyrule-masquerade",
+        "name": "Hyrule Masquerade",
+        "version": "1.0.0",
+        "authors": [
+            "PixelSage"
+        ],
+        "description": "Mask quick select. Hold D-pad Up: the game's Quick Select opens as a mask drawer with every mask the Happy Mask Shop has unlocked. Release on a mask to wear it (swapped into the mask slot if needed); B cancels; Y is Mask On/Off. HSML edition: no game rebuild.",
+        "license": {
+            "spdx": "CC-BY-NC-ND-4.0",
+            "files": [
+                "NOTICES.txt"
+            ]
+        },
+        "notices": [
+            "NOTICES.txt"
+        ],
+        "credits": [
+            {
+                "name": "PixelSage",
+                "role": "Hyrule Masquerade"
+            },
+            {
+                "name": "Clausioporosis (ClaudioSchmidt)",
+                "role": "HSML, the code mod loader this edition runs on (MIT; installed separately, not part of this package): https://gamebanana.com/mods/741559"
+            }
+        ],
+        "provides": [
+            "hhs.masquerade"
+        ],
+        "native_equivalents": [],
+        "dependencies": [],
+        "conflicts": [],
+        "runtime": {
+            "loader": "hsml",
+            "hsml_api": 1,
+            "hsml_min": "1.3.0",
+            "folder": "Hyrule Masquerade",
+            "platforms": [
+                "longshot",
+                "hookshot"
+            ],
+            "variants": [
+                {
+                    "id": "standard",
+                    "label": "Standard",
+                    "verified": [
+                        {
+                            "platform": "longshot",
+                            "version": "v3.1.1",
+                            "level": "gameplay",
+                            "date": "2026-11-22",
+                            "note": "User play test on an isolated Longshot 3.1.1 with HSML 2.0.0 and all six Hyrule HUD Suite HSML mods: drawer opens, 8 masks, focus on the worn mask, swap into the mask slot and equip work. B cancel, Y Mask On/Off and Armory Sync's L drawer not yet confirmed on HSML."
+                        }
+                    ]
+                }
+            ],
+            "platforms_untested": [
+                "triforce"
+            ]
+        },
+        "compatibility": {
+            "verified": [],
+            "notes": "Hooks checked offline against Longshot 3.0.0, Longshot 3.1.1 and Hookshot 3.0.2 executables. Known issue: the Y guide in the mask drawer still reads \"Sort\" (it is Mask On/Off)."
+        },
+        "icon": "mask",
+        "category": "Equipment"
+    }
+}

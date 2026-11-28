@@ -1,0 +1,51 @@
+{
+    "source": "Hyrule Masquerade \u2014 Codex's Lichii development workspace (PixelSage), checkpoint 2026-11-22",
+    "taken": "2026-11-22",
+    "note": "Read-only snapshot of Codex's Hyrule Masquerade checkpoint (HANDOFF_CLAUDE.md, out/handoff-checkpoint-2026-11-22.json). Not edited here; adapters live in src/.",
+    "files": [
+        {
+            "file": "src/shared/hm_selector.c",
+            "sha256": "4be6180adb0201df64dbdfcb8e46b30d0032fe958e519fa0e10531fb05b3f314"
+        },
+        {
+            "file": "src/shared/hm_selector.h",
+            "sha256": "77f77a076e5446dfd19c7c5c3937cfa36ea485091e1093e670f47592cc84ca99"
+        },
+        {
+            "file": "src/shared/hm_memory.h",
+            "sha256": "66d864383dd1e43395095b578327353ac2434e2db84c38258ede94236d4ab19f"
+        },
+        {
+            "file": "src/game/hm_equipment.c",
+            "sha256": "cb0bc2d4d6139f87e869f489d972f022436c4d169dd137765de642c6619bf614"
+        },
+        {
+            "file": "src/game/hm_equipment.h",
+            "sha256": "2b9814847d0f67f881eae139ae447ebf92483832d6043f0a3606031b974df6c7"
+        },
+        {
+            "file": "src/game/hm_game_input.c",
+            "sha256": "163effd18c08e1ec86508fe1e8fb56cbdac82847f916b75a0bf78b2e69c395d5"
+        },
+        {
+            "file": "src/game/hm_game_input.h",
+            "sha256": "015c596ccfca956d162eb1a0f32f2bdf32d8cb95740edb7857e8f0775d651fba"
+        },
+        {
+            "file": "src/game/generated/hm_mask_catalog.h",
+            "sha256": "2bcabd970169cd1ca98951f31723952f9e824e06835554e6e8b8bd88dca11036"
+        },
+        {
+            "file": "src/native/hm_native_game.c",
+            "sha256": "af4277bde28663ef9c19c7587b223ee40364fe57bc55bd1622968241afe43c84"
+        },
+        {
+            "file": "src/native/hm_native_game.h",
+            "sha256": "d0d860d06e6e5e8628641ce28cb6a6a4566025c84664a81ae99b0cfdaa9da129"
+        },
+        {
+            "file": "NOTICES.txt",
+            "sha256": "a3a3aa27f1d3c9f94036e7954248dd11b790a5c9f679a0dda8b9e1224dfc6043"
+        }
+    ]
+}

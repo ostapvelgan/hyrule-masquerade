@@ -1,0 +1,24 @@
+Hyrule Masquerade development source, 2026.
+
+The selector, runtime, platform seams, preflight checks and source-hook wrapper
+in this project were written independently for this task. They are incomplete
+development code, not an installable game modification.
+
+Research acknowledgments:
+- PixelSage's Hyrule Armory / Armory Sync and Hyrule HUD Suite: input, native
+  equipment, rendering lifetime and standalone installer architecture references.
+- PixelSage's Infinite Magic / Full Magic Radiance release installers: guided
+  matching-toolchain / private-source / rebuild workflow reference.
+- ripDZL's OOT-Remake-Mods Mask Menu Unlock v1.0.2: compatibility analysis only.
+  https://github.com/ripDZL/OOT-Remake-Mods
+  No license permitting reuse of that implementation/resources was established.
+  Its IPS, AINB, resource table, injected implementation and artwork are NOT
+  included in these source snapshots. No collaboration or endorsement implied.
+
+No game executable, lifted game source, game resources, keys, save, compiler,
+emulator or third-party runtime library is included. Short actor identifiers,
+addresses, hashes and structural observations in reports describe local research.
+Compiler, Python and optional format-analysis dependencies remain external.
+
+No release license has been selected for the new project code. These snapshots
+preserve development work for the user; they are not a publication package.

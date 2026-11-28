@@ -1,0 +1,84 @@
+{
+    "build":  "masq-probe",
+    "display_version":  "0.1",
+    "license_statement":  [
+                              "Hyrule Masquerade Probe 0.1 (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
+                              "",
+                              "DEVELOPMENT DIAGNOSTIC. Read-only: it records the controller words and the mask equipment state in hsml.log and changes",
+                              "nothing in the game. For the author\u0027s own testing; not licensed for redistribution. HSML is installed separately and is",
+                              "not part of this package."
+                          ],
+    "third_party":  [
+                        {
+                            "name":  "hsml.h, the HSML API header (Clausioporosis)",
+                            "license":  "MIT",
+                            "notice_file":  "rt:third_party/hsml/LICENSE",
+                            "notice":  "Used unmodified (from HSML 1.2.0\u0027s source) to build the DLL. HSML is a separate program by Clausioporosis (https://gamebanana.com/mods/741559): it is not part of this package and this package is not part of HSML. HSML\u0027s license follows."
+                        }
+                    ],
+    "package":  {
+                    "schema":  "hhs-package/1",
+                    "id":  "pixelsage.hyrule-masquerade-probe",
+                    "name":  "Hyrule Masquerade Probe",
+                    "version":  "0.1.0",
+                    "authors":  [
+                                    "PixelSage"
+                                ],
+                    "description":  "Read-only diagnostic for Hyrule Masquerade: records D-pad and stick input and the mask equipment state in hsml.log. Changes nothing in the game.",
+                    "category":  "Diagnostics",
+                    "icon":  "mask",
+                    "license":  {
+                                    "spdx":  "LicenseRef-HyruleMasquerade-Development",
+                                    "files":  [
+                                                  "NOTICES.txt"
+                                              ]
+                                },
+                    "notices":  [
+                                    "NOTICES.txt"
+                                ],
+                    "credits":  [
+                                    {
+                                        "name":  "PixelSage",
+                                        "role":  "Hyrule Masquerade"
+                                    },
+                                    {
+                                        "name":  "Clausioporosis",
+                                        "role":  "HSML, the code mod loader this edition runs on (MIT; installed separately, not part of this package)"
+                                    }
+                                ],
+                    "provides":  [
+                                     "hhs.masquerade-probe"
+                                 ],
+                    "native_equivalents":  [
+
+                                           ],
+                    "dependencies":  [
+
+                                     ],
+                    "conflicts":  [
+
+                                  ],
+                    "runtime":  {
+                                    "loader":  "hsml",
+                                    "hsml_api":  1,
+                                    "hsml_min":  "1.3.0",
+                                    "folder":  "Hyrule Masquerade Probe",
+                                    "platforms":  [
+                                                      "longshot",
+                                                      "hookshot"
+                                                  ],
+                                    "variants":  [
+                                                     {
+                                                         "id":  "standard",
+                                                         "label":  "Standard"
+                                                     }
+                                                 ]
+                                },
+                    "compatibility":  {
+                                          "verified":  [
+
+                                                       ],
+                                          "notes":  "Diagnostic. Hook checked offline in Hookshot 3.0.2 and Longshot 3.0.0."
+                                      }
+                }
+}

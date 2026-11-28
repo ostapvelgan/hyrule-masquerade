@@ -1,0 +1,147 @@
+{
+  "mod": "Hyrule Masquerade",
+  "about": "Hyrule Masquerade v1.0, HSML edition: the hooks of the released Lichii v1.0 (lichii/hm_module.c) as HSML sites. Call sites keep the game's return address in x30; each `at` checked as `bl target` in main (build E0F3CCFA).",
+  "sites": [
+    {
+      "id": "input",
+      "kind": "call",
+      "at": "0x36A1D4",
+      "target": "0x36A220",
+      "host": "hm_input_update"
+    },
+    {
+      "id": "ui",
+      "kind": "call",
+      "at": "0x340A4B4",
+      "target": "0x338B4C0",
+      "host": "hm_ui"
+    },
+    {
+      "id": "container",
+      "kind": "call",
+      "at": "0xA6E150",
+      "target": "0xA6F730",
+      "host": "hm_container"
+    },
+    {
+      "id": "sort_read",
+      "kind": "call",
+      "at": "0xA6E174",
+      "target": "0x20FD90",
+      "host": "hm_sort"
+    },
+    {
+      "id": "entry",
+      "kind": "call",
+      "at": "0xA6E1B8",
+      "target": "0xA6EF20",
+      "host": "hm_entry"
+    },
+    {
+      "id": "filter",
+      "kind": "call",
+      "at": "0xA6E1E4",
+      "target": "0x596AF0",
+      "host": "hm_filter"
+    },
+    {
+      "id": "tiles",
+      "kind": "call",
+      "at": "0xA6E254",
+      "target": "0x3C42470",
+      "host": "hm_tiles",
+      "callee": "0x851048A0"
+    },
+    {
+      "id": "build",
+      "kind": "call",
+      "at": "0x32FF000",
+      "target": "0xA6E0D0",
+      "host": "hm_build"
+    },
+    {
+      "id": "open_check",
+      "kind": "entry",
+      "function": "0x32FEFA0",
+      "host": "hm_open_check",
+      "replace": true
+    },
+    {
+      "id": "array1",
+      "kind": "call",
+      "at": "0x33C8C90",
+      "target": "0xA6F690",
+      "host": "hm_array"
+    },
+    {
+      "id": "array2",
+      "kind": "call",
+      "at": "0x33C8F88",
+      "target": "0xA6F690",
+      "host": "hm_array"
+    },
+    {
+      "id": "array3",
+      "kind": "call",
+      "at": "0x33C9EB8",
+      "target": "0xA6F690",
+      "host": "hm_array"
+    },
+    {
+      "id": "array4",
+      "kind": "call",
+      "at": "0x33CA16C",
+      "target": "0xA6F690",
+      "host": "hm_array"
+    },
+    {
+      "id": "open_assign",
+      "kind": "call",
+      "at": "0x33C8ED4",
+      "target": "0x1211C00",
+      "host": "hm_assign"
+    },
+    {
+      "id": "close_assign",
+      "kind": "call",
+      "at": "0x33C9AB4",
+      "target": "0x1211C00",
+      "host": "hm_assign"
+    },
+    {
+      "id": "slot_icon",
+      "kind": "call",
+      "at": "0x33CA28C",
+      "target": "0xA75EF0",
+      "host": "hm_icon"
+    },
+    {
+      "id": "name",
+      "kind": "entry",
+      "function": "0x33C8F50",
+      "host": "hm_name",
+      "replace": true
+    },
+    {
+      "id": "select_none",
+      "kind": "call",
+      "at": "0x33C8D18",
+      "target": "0x3774350",
+      "host": "hm_select"
+    },
+    {
+      "id": "select_miss",
+      "kind": "call",
+      "at": "0x33C8EB8",
+      "target": "0x3774350",
+      "host": "hm_select"
+    },
+    {
+      "id": "select_found",
+      "kind": "call",
+      "at": "0x33C8F08",
+      "target": "0x3774350",
+      "host": "hm_select"
+    }
+  ]
+}
