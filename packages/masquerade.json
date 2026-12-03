@@ -1,8 +1,8 @@
 {
     "build": "masquerade",
-    "display_version": "1.0",
+    "display_version": "1.1",
     "license_statement": [
-        "Hyrule Masquerade v1.0 (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
+        "Hyrule Masquerade v1.1 (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
         "",
         "Licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0):",
         "    https://creativecommons.org/licenses/by-nc-nd/4.0/",
@@ -22,7 +22,7 @@
         "schema": "hhs-package/1",
         "id": "pixelsage.hyrule-masquerade",
         "name": "Hyrule Masquerade",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "authors": [
             "PixelSage"
         ],

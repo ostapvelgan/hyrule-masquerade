@@ -1,4 +1,4 @@
-/* Hyrule Masquerade v1.0 - HSML edition (Longshot / Hookshot). Hyrule HUD Suite by PixelSage. MIT, see LICENSE and NOTICE.md.
+/* Hyrule Masquerade v1.1 - HSML edition (Longshot / Hookshot). Hyrule HUD Suite by PixelSage. MIT, see LICENSE and NOTICE.md.
  *
  * The released Lichii v1.0 (lichii/hm_module.c) is the reference: the same game
  * functions, the same decisions, the same input state machine (lichii/hm_input.c, compiled in unchanged). What differs is
@@ -83,7 +83,7 @@ static int masq_on(void) {
     static int on = -1;
     if (on < 0) {
         on = hhs_env_on("HOS_HHS_MASQUERADE");
-        if (on) { g_text_pane = hhs_guest_copy("T_Text_00"); hos_log("[masquerade] v1.0 ready (HSML edition): hold D-pad Up for masks"); }
+        if (on) { g_text_pane = hhs_guest_copy("T_Text_00"); hos_log("[masquerade] v1.1 ready (HSML edition): hold D-pad Up for masks"); }
         else hos_log("[masquerade] off (HOS_HHS_MASQUERADE=0)");
     }
     return on;

@@ -37,7 +37,7 @@
         {
             "id": "masquerade",
             "name": "Hyrule Masquerade",
-            "version": "1.0",
+            "version": "1.1",
             "dll": "HyruleMasquerade.dll",
             "so": "HyruleMasquerade.so",
             "stub_all_sources": true,
