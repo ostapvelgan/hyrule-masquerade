@@ -2,6 +2,7 @@
 
 - **PixelSage** — design, testing, releases.
 - Development assistance: Claude (Anthropic) — Lichii and HSML editions (listed as contributor on GameBanana); Codex (OpenAI) — selector/equipment service (`vendor/`).
+- **ostapvelgan** — Linux port (native `.so` build, CI)
 - Research reference: ripDZL's *Mask Menu Unlock* (OOT-Remake-Mods) was studied to learn which game routines exist; no code or assets were copied.
 
 ## Third-party components and references

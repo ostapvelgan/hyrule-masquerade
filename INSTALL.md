@@ -15,3 +15,14 @@ folder that holds `bin\` and `longshot.exe`. 3. Extract this mod's ZIP and copy 
 (→ `mods\Hyrule Masquerade\hsml\*.dll`). 4. Start the game; `hsml.log` lists the mod as loaded.
 
 **Uninstall:** delete `mods\Hyrule Masquerade\` (or rename it to start with `_`). Do **not** remove HSML to uninstall one mod.
+
+## Linux (Triforce, HSML)
+1. Close the game. 2. Install HSML's native Linux loader (HSML 2.1 or newer) once, following its own Linux steps (https://github.com/ClaudioSchmidt/hsml):
+extract its Linux zip into the port's folder, the one holding `bin/`. 3. Extract this mod's ZIP and copy its `Hyrule Masquerade` folder into the game's
+`mods/` folder (→ `mods/Hyrule Masquerade/hsml/HyruleMasquerade.so`). The same ZIP also holds the Windows DLL; the loader picks the `.so`.
+4. Start the game the way HSML's Linux steps say: `sh hsml/hsml-start.sh` (HSML is injected by `LD_PRELOAD` through that script;
+the game does not load it by itself). `hsml.log` in the game folder lists the mod as loaded.
+Until it's fixed in HSML (a fix is pending there), the suite's HUD stacking does not work between a `.so` mod and a suite mod still loaded as a DLL:
+install the suite's mods as `.so` builds together where they exist.
+
+**Uninstall:** delete `mods/Hyrule Masquerade/` (or rename it to start with `_`). Do **not** remove HSML to uninstall one mod.
