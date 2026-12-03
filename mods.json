@@ -6,6 +6,9 @@
             "name": "Hyrule Masquerade Probe",
             "version": "0.1",
             "dll": "HyruleMasqueradeProbe.dll",
+            "platforms": [
+                "windows"
+            ],
             "stub_all_sources": true,
             "sources": [
                 "cfg:src/hm_rt_probe.c",
@@ -36,6 +39,7 @@
             "name": "Hyrule Masquerade",
             "version": "1.0",
             "dll": "HyruleMasquerade.dll",
+            "so": "HyruleMasquerade.so",
             "stub_all_sources": true,
             "sources": [
                 "cfg:hsml/hm_hsml.c",
