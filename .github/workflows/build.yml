@@ -117,7 +117,7 @@ jobs:
       - name: Check both binaries are present for every variant
         run: |
           set -eu
-          for v in standard; do
+          for v in standard quick-toggle; do
             for f in HyruleMasquerade.dll HyruleMasquerade.so; do
               test -s "build/out/masquerade/$v/$f" || { echo "missing build/out/masquerade/$v/$f"; exit 1; }
             done
@@ -126,9 +126,10 @@ jobs:
         run: |
           set -eu
           /opt/pwsh/pwsh -NoProfile -File hsml-runtime/runtime/tools/make-package.ps1 -Template masquerade -Config mods.json -OutRoot build
+          /opt/pwsh/pwsh -NoProfile -File hsml-runtime/runtime/tools/make-package.ps1 -Template masquerade-quick-toggle -Config mods.json -OutRoot build
           ls -l dist
           n=$(find dist -maxdepth 1 -name '*.zip' | wc -l)
-          test "$n" -ge 1 || { echo "no ZIPs written"; exit 1; }
+          test "$n" -ge 2 || { echo "expected a ZIP per variant, found $n"; exit 1; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package

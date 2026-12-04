@@ -1,0 +1,92 @@
+{
+    "build": "masquerade",
+    "display_version": "1.2",
+    "license_statement": [
+        "Hyrule Masquerade v1.2 Quick Toggle + Amiibo (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
+        "",
+        "Licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0):",
+        "    https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "Research reference: ripDZL's Mask Menu Unlock (OOT-Remake-Mods) was studied to learn which of the game's own routines add a",
+        "mask to the inventory. No code, data, patch or artwork from it is included or reproduced.",
+        "Third-party components below keep their own licenses. HSML is installed separately and is not part of this package."
+    ],
+    "third_party": [
+        {
+            "name": "hsml.h, the HSML API header (Clausioporosis)",
+            "license": "MIT",
+            "notice_file": "rt:third_party/hsml/LICENSE",
+            "notice": "Used unmodified (from HSML 1.2.0's source) to build the DLL. HSML is a separate program by Clausioporosis (ClaudioSchmidt), https://gamebanana.com/mods/741559: it is not part of this package and this package is not part of HSML. Install HSML from its own release; the Hyrule HUD Suite Manager can do that for you. HSML's license follows."
+        }
+    ],
+    "package": {
+        "schema": "hhs-package/1",
+        "id": "pixelsage.hyrule-masquerade-quick-toggle",
+        "name": "Hyrule Masquerade Quick Toggle + Amiibo",
+        "version": "1.2.0",
+        "authors": [
+            "PixelSage"
+        ],
+        "description": "Mask quick select, one-button variant with amiibo mask support. IMPORTANT: amiibo masks need your own amiibo (a figure, or your own amiibo file); this mod gives none. Each appears only after you scan your amiibo with the game's amiibo item and pick up the mask it drops; until then the drawer shows only the shop masks. To get one: System tab > Options > Game tab > amiibo: enable it (it reads 'amiibo enabled'); on Triforce, put your amiibo file in the game folder's amiibo folder, then System tab > Options > System tab (Triforce's own) > NFC tag: pick your figure file and press Scan (it reads 'waiting'); select the amiibo item (the amiibo logo) with R, then use it with ZR on clear, open ground; pick up the mask it drops. Tap D-pad Up (under 200 ms): the game's own mask on/off, so the mask stays recorded and its HUD icon stays. Hold D-pad Up: the game's Quick Select opens as a mask drawer with the masks the Happy Mask Shop offers at your point of its quest. Release on a mask to wear it; a pick works like a swap at the shop, so you hold one shop mask and the shop keeps the rest. B cancels; Y is the game's own Sort. One amiibo mask is in the inventory at a time: picking one swaps it in for the one held before, which stays in the drawer. Compatible with the Majora's Mask mod: its mask appears once picked up in that mod's side quest. At the start of gameplay with no mask recorded, the first mask you own is recorded and hidden. HSML edition: no game rebuild.",
+        "license": {
+            "spdx": "CC-BY-NC-ND-4.0",
+            "files": [
+                "NOTICES.txt"
+            ]
+        },
+        "notices": [
+            "NOTICES.txt"
+        ],
+        "credits": [
+            {
+                "name": "PixelSage",
+                "role": "Hyrule Masquerade"
+            },
+            {
+                "name": "Clausioporosis (ClaudioSchmidt)",
+                "role": "HSML, the code mod loader this edition runs on (MIT; installed separately, not part of this package): https://gamebanana.com/mods/741559"
+            }
+        ],
+        "provides": [
+            "hhs.masquerade"
+        ],
+        "native_equivalents": [],
+        "dependencies": [],
+        "conflicts": [
+            "pixelsage.hyrule-masquerade"
+        ],
+        "runtime": {
+            "loader": "hsml",
+            "hsml_api": 1,
+            "hsml_min": "1.3.0",
+            "folder": "Hyrule Masquerade Quick Toggle + Amiibo",
+            "platforms": [
+                "longshot",
+                "hookshot"
+            ],
+            "variants": [
+                {
+                    "id": "quick-toggle",
+                    "label": "Quick Toggle + Amiibo",
+                    "verified": [
+                        {
+                            "platform": "triforce",
+                            "version": "v0.9.1",
+                            "level": "gameplay",
+                            "date": "2026-12-04",
+                            "note": "User play test of the 1.2 Linux .so on Triforce v0.9.1 built from source, with HSML 2.1.3's native Linux loader: a tap takes the mask off and puts it on with the HUD icon kept; hold, pick and release equips, also a hidden mask; B cancels; Y sorts By Type and By Recently Selected; picks leave one shop mask held and the shop's shelves show the rest; the equipment screen shows the pick; amiibo masks after a figure scan, one held at a time, no amiibo badge in the drawer; the icon survives save and reload; D-pad Up works as before in menus and events; together with HUD of Time's and the rupee counter's Linux .so and Hyrule Armory Sync."
+                        }
+                    ]
+                }
+            ],
+            "platforms_untested": [
+                "triforce"
+            ]
+        },
+        "compatibility": {
+            "verified": [],
+            "notes": "Hooks checked offline against Longshot 3.0.0, Longshot 3.1.1 and Hookshot 3.0.2 executables. Triforce: the Linux .so was play-tested on Triforce v0.9.1; it needs HSML 2.1 or newer's native Linux loader. The Windows DLL on Triforce is untested. Until it's fixed in HSML, the suite's HUD stacking does not work between a .so mod and a suite mod still loaded as a DLL. Do not install together with the Standard Hyrule Masquerade."
+        },
+        "icon": "mask",
+        "category": "Equipment"
+    }
+}

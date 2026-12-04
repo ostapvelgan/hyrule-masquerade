@@ -2,6 +2,16 @@
 
 Download from GameBanana (see `RELEASES.md`). Install **one** variant per mod.
 
+## Variants
+Standard: hold D-pad Up for the mask drawer, Y = Mask On/Off. Quick Toggle + Amiibo (1.2, its own ZIP): tap D-pad Up = the game's mask on/off;
+hold 200 ms = the drawer, release on a mask to wear it, B cancels; Y = the game's Sort; the HUD mask icon is never cleared. Install one of the two.
+Quick Toggle + Amiibo picks work like a shop swap and follow the shop's quest schedule; it supports the amiibo masks (each is listed once you have scanned
+your own amiibo in the game and picked the mask up; a pick swaps it in for the amiibo mask held before, which stays in the drawer) and is compatible with the Majora's Mask mod.
+
+**Amiibo masks need your own amiibo.** Quick Toggle + Amiibo gives you no amiibo mask: each appears only after you scan your own amiibo (a figure, or your own amiibo file) with the game's amiibo item and pick up the mask the game drops. Until then the drawer shows only the shop masks, as expected.
+
+To get one: (1) System tab > Options > Game tab > amiibo: enable it (it reads "amiibo enabled"); (2) on Triforce, put your own amiibo file in the game folder's `amiibo` folder, then System tab > Options > System tab (Triforce's own) > NFC tag: pick your figure file and press Scan (it reads "waiting"); (3) select the amiibo item (the amiibo logo) with R, then use it with ZR on clear, open ground; (4) pick up the mask the game drops.
+
 ## Lichii
 1. Close the game. 2. In Lichii right-click *The Legend of Zelda: Ocarina of Time* → **Properties → Add-Ons → Import Mod from ZIP**.
 3. Choose the downloaded ZIP (it contains `0400486024DEC000/<mod folder>/exefs/...`). 4. Make sure it is ticked; untick older

@@ -37,7 +37,7 @@
         {
             "id": "masquerade",
             "name": "Hyrule Masquerade",
-            "version": "1.1",
+            "version": "1.2",
             "dll": "HyruleMasquerade.dll",
             "so": "HyruleMasquerade.so",
             "stub_all_sources": true,
@@ -58,6 +58,11 @@
                 {
                     "id": "standard",
                     "label": "Standard"
+                },
+                {
+                    "id": "quick-toggle",
+                    "label": "Quick Toggle + Amiibo",
+                    "include": "cfg:hsml/variants/quick-toggle"
                 }
             ]
         }

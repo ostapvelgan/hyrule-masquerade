@@ -15,13 +15,29 @@ compatibility, regular pull-request review, or ongoing support for upstream upda
 
 A mask quick select: hold D-pad Up and the game's own Quick Select opens as a drawer with the eight masks the Happy Mask Shop has unlocked (Keaton, Skull, Spooky, Bunny Hood, Goron, Zora, Gerudo, Mask of Truth). Aim, release to wear; B cancels; Y = Mask On/Off.
 
+### Quick Toggle + Amiibo variant (1.2)
+A one-button alternative to Standard; install one or the other, not both.
+
+> **Amiibo masks need your own amiibo.** This variant gives you no amiibo mask. An amiibo mask appears in the drawer only after you scan your own amiibo (a figure, or your own amiibo file) with the game's amiibo item and pick up the mask the game drops. Until then the drawer shows only the shop masks: that is expected, not a bug. How: see *Getting an amiibo mask in the game* below.
+
+- Tap D-pad Up (under 200 ms): the game's own mask on/off. The mask stays recorded, so its HUD icon stays.
+- Hold D-pad Up (200 ms): the quick select opens as a mask drawer. Aim and release to wear the mask; B cancels.
+- A pick works like a swap at the Happy Mask Shop and follows the shop's quest schedule. Amiibo masks you have scanned and picked up (see the note above) come after the shop masks. One is in the inventory at a time: picking one swaps it in for the one held before, which stays in the drawer. Compatible with the Majora's Mask mod, whose mask appears once picked up.
+- Y in the drawer is the game's own Sort.
+
+#### Getting an amiibo mask in the game
+1. Turn amiibo on: System tab > Options > Game tab > amiibo, and enable it. It then reads "amiibo enabled".
+2. On Triforce: put your own amiibo file in the game folder's `amiibo` folder. Then go to System tab > Options > System tab (Triforce's own) > NFC tag, pick your figure file and press Scan. It then reads "waiting".
+3. Select the amiibo item (the amiibo logo) with R, then use it with ZR on clear, open ground.
+4. Pick up the mask the game drops. From then on it is in the drawer.
+
 ## Platforms
 | Platform | Implementation | Release status |
 |---|---|---|
 | Lichii (Switch 2 emulator, build 177) | AArch64 `subsdk` module + IPS32 patch (`lichii/`) | existing release; reduced maintenance |
 | Longshot (PC recompilation) via the HSML loader | Windows DLL loaded by HSML (`hsml/`) | existing release; reduced maintenance |
 | Hookshot | same HSML DLL (played during development) | no |
-| Triforce (Linux) via HSML's native Linux loader | native `.so` loaded by HSML (`hsml/`, built by CI; see `BUILDING.md`) | version 1.1, not yet published |
+| Triforce (Linux) via HSML's native Linux loader | native `.so` loaded by HSML (`hsml/`, built by CI; see `BUILDING.md`) | version 1.2, not yet published (Standard and Quick Toggle + Amiibo) |
 | ReLink, other ports | community ports welcome — see `docs/PORTING.md` | no |
 
 ## Repository layout

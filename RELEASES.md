@@ -9,6 +9,8 @@ Published on GameBanana: https://gamebanana.com/mods/744088 (the authoritative d
 
 Version 1.1 (not yet published): adds a native Linux `.so` beside the Windows DLL in the HSML package, built and packaged by CI (`.github/workflows/build.yml`); the table above lists the files once they are on GameBanana.
 
+Version 1.2 (not yet published): adds the Quick Toggle + Amiibo variant (its own ZIP, DLL and `.so`, tap D-pad Up for the game's mask on/off, hold for the drawer); CI packs both variants. Standard's behavior is unchanged.
+
 Source correspondence and reproducibility: see `docs/SOURCE_STATUS.md`.
 
 ## GitHub preservation releases
