@@ -1,8 +1,8 @@
 {
     "build": "masquerade",
-    "display_version": "1.2",
+    "display_version": "1.3",
     "license_statement": [
-        "Hyrule Masquerade v1.2 Quick Toggle + Amiibo (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
+        "Hyrule Masquerade v1.3 Quick Toggle + Amiibo (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
         "",
         "Licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0):",
         "    https://creativecommons.org/licenses/by-nc-nd/4.0/",
@@ -22,7 +22,7 @@
         "schema": "hhs-package/1",
         "id": "pixelsage.hyrule-masquerade-quick-toggle",
         "name": "Hyrule Masquerade Quick Toggle + Amiibo",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "authors": [
             "PixelSage"
         ],

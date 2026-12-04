@@ -142,6 +142,8 @@ uint32_t hm_amiibo_returns(int pick, uint32_t held, uint32_t obtained) {
     if (pick < HM_AMIIBO_FIRST || pick > HM_AMIIBO_FIRST + 2) return 0;
     return held & obtained & HM_AMIIBO_BITS & ~(1u << pick);
 }
+#endif
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)
 /* The Happy Mask Shop's own schedule for the eight shop masks (shop-rule.md). step = the quest step index (0 NotReady, 1 Ready, 4 Step01,
    8 Step03, 12 Step05, 16 Step07, 18 Complete), -1 unknown; flags = HM_SHOP_*; owed = the Int 3472691999 (a shelf index), -1 none read;
    held = the masks held now (bit per mask, masks[] order: Keaton, Skull, Spooky, Bunny, Goron, Zora, Gerudo, Truth).

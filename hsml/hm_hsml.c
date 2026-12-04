@@ -1,4 +1,4 @@
-/* Hyrule Masquerade v1.2 - HSML edition (Longshot / Hookshot). Hyrule HUD Suite by PixelSage. MIT, see LICENSE and NOTICE.md.
+/* Hyrule Masquerade v1.3 - HSML edition (Longshot / Hookshot). Hyrule HUD Suite by PixelSage. MIT, see LICENSE and NOTICE.md.
  *
  * The released Lichii v1.0 (lichii/hm_module.c) is the reference: the same game
  * functions, the same decisions, the same input state machine (lichii/hm_input.c, compiled in unchanged). What differs is
@@ -10,7 +10,11 @@
  * Hold D-pad Up in gameplay: the game's own Quick Select opens as a mask drawer - one tile per mask the Happy Mask Shop has
  * unlocked (and the one held), each with its icon and its name, the cursor on the mask Link wears. Release after moving the
  * stick: that mask goes on, swapped into the single mask slot first if it is not the one held. B: cancel. Y (Square / X):
- * Mask On/Off. A tap of D-pad Up does nothing in gameplay (Mask On/Off is in the drawer); in menus and events it is native.
+ * Mask On/Off, the game's own on/off at the drawer's close: the mask stays recorded, so the HUD mask icon stays (with no mask
+ * recorded and one held, Y puts the held mask on). A pick is a swap like the Happy Mask Shop's: the picked shop mask is the
+ * only one held afterwards (the other shop masks go back to the shop), and a hidden picked mask is put on. The drawer lists
+ * what the shop itself offers (its own schedule). A tap of D-pad Up does nothing in gameplay (Mask On/Off is in the drawer);
+ * in menus and events it is native.
  * Known: the Y guide in the drawer still reads "Sort". */
 #include "hhs.h"
 #include "hm_input.h"
@@ -76,7 +80,6 @@ static const uint32_t quest_steps[19] = {
     0x57b849f0, 0x17bfaa46, 0x60c72303, 0x08afca92, 0xeb62add9, 0x0e5afad8, 0x129d5e69, 0x99929480, 0x6f917dfe, 0x27f660fe,
     0xb2f4850c, 0x0b956482, 0x5cde171f, 0x21d6fa38, 0x57867810, 0x93fac001, 0xee867c27, 0xa594ed54, 0x4c0a63f4,
 };
-static const uint8_t unlock_step[8] = { 1, 3, 7, 11, 15, 15, 15, 15 };
 
 static HmInput input;
 static volatile LONG gate_open, mask_mode, quest_step1, held_listed1, tile_count, icon_idx1, toggle_last1;
@@ -125,9 +128,9 @@ static int masq_on(void) {
         if (on) {
             g_text_pane = hhs_guest_copy("T_Text_00");
 #ifdef HM_QUICK_TOGGLE
-            hos_log("[masquerade] v1.2 Quick Toggle + Amiibo ready (HSML edition): tap D-pad Up for mask on/off, hold for masks");
+            hos_log("[masquerade] v1.3 Quick Toggle + Amiibo ready (HSML edition): tap D-pad Up for mask on/off, hold for masks");
 #else
-            hos_log("[masquerade] v1.2 ready (HSML edition): hold D-pad Up for masks");
+            hos_log("[masquerade] v1.3 ready (HSML edition): hold D-pad Up for masks");
 #endif
         }
         else hos_log("[masquerade] off (HOS_HHS_MASQUERADE=0)");
@@ -169,6 +172,7 @@ static int read_quest(Ctx *c, uint64_t s) {
 }
 #ifdef HM_QUICK_TOGGLE
 static volatile LONG amiibo_obtained;   /* bits 8..10: the game's IsGet flag is true (read at each list build) */
+#endif
 static volatile LONG shop_open;   /* the masks the Happy Mask Shop itself offers now (bit per mask), read at each list build */
 /* a GameData value by name hash (s: 16 bytes of scratch); 0 = not read */
 static int read_gd(Ctx *c, uint64_t s, uint64_t fn, uint32_t hash, uint32_t *v) {
@@ -180,9 +184,6 @@ static int read_gd(Ctx *c, uint64_t s, uint64_t fn, uint32_t hash, uint32_t *v) 
     return 1;
 }
 static int unlocked(int m) { return (int)((shop_open >> m) & 1); }
-#else
-static int unlocked(int m) { const int q = (int)quest_step1 - 1; return q >= 0 && q >= unlock_step[m]; }
-#endif
 
 /* ---- input: the controller update (call main+0x36A1D4) ----------------------------------------------------------------
    The game updates the controller first: its held word [ctl+0x114] (from the pad, stick bits ORed in), then pressed [+8]
@@ -237,13 +238,8 @@ void hm_container(Ctx *c) {   /* call main+0xA6E150 */
     InterlockedExchange(&mask_mode, input.phase == HM_OPEN || input.phase == HM_CANCELLED);
     if (mask_mode) {
         uint64_t sp0;
-#ifdef HM_QUICK_TOGGLE
         const uint64_t s = hhs_scratch(c, &sp0, 0x100);
-#else
-        const uint64_t s = hhs_scratch(c, &sp0, 0x40);
-#endif
         InterlockedExchange(&quest_step1, s ? read_quest(c, s) + 1 : 0);
-#ifdef HM_QUICK_TOGGLE
         {   /* the shop's own schedule (shop-rule.md): the quest step, the Keaton gate flag, the Truth hand-over scene, the owed shelf */
             uint32_t v = 0, flags = 0; int32_t owed = -1;
             if (s) {
@@ -252,6 +248,7 @@ void hm_container(Ctx *c) {   /* call main+0xA6E150 */
                 if (read_gd(c, s + 0x10, GD_GET_INT, 3472691999u, &v)) owed = (int32_t)v;
             }
             LONG open = s ? (LONG)hm_shop_listed((int)quest_step1 - 1, flags, owed, 0) : 0;
+#ifdef HM_QUICK_TOGGLE
             const uint64_t pc = hhs_u64(HHS_M(POUCH_CELL)), pouch = plausible(pc) ? hhs_u64(pc) : 0;
             /* an amiibo mask is listed when held (the builder's own entries carry only the first) or when the game marked it obtained (IsGet) */
             uint32_t held_a = 0, got_a = 0;
@@ -264,9 +261,9 @@ void hm_container(Ctx *c) {   /* call main+0xA6E150 */
             }
             InterlockedExchange(&amiibo_obtained, (LONG)got_a);
             open |= (LONG)hm_amiibo_listed(held_a, got_a);
+#endif
             InterlockedExchange(&shop_open, open);
         }
-#endif
         hhs_scratch_end(c, sp0);
         InterlockedExchange(&held_listed1, 0); InterlockedExchange(&tile_count, 0); InterlockedExchange(&icon_idx1, 0);
 #ifdef HM_QUICK_TOGGLE
@@ -470,12 +467,25 @@ static void mask_toggle(Ctx *c, uint64_t pouch, uint64_t s) {
     hhs_call(c, MASK_TOGGLE, 0, 0);   /* the game's own on/off: the record stays, so the HUD icon stays */
     mlog(shown ? "Mask On/Off: took off the mask%s" : "Mask On/Off: put on the mask%s", "");
     return;
+#else
+    /* Standard: the game's own on/off keeps the record, so the HUD icon stays */
+    if (m >= 0) {
+        hhs_call(c, MASK_TOGGLE, 0, 0);
+        mlog(shown ? "Mask On/Off: took off %s" : "Mask On/Off: put on %s", masks[m]);
+        return;
+    }
+    {   /* nothing recorded (a save the old Y hit): the mask held, if any, is put on and recorded */
+        int h = (int)held_listed1 - 1;
+        for (int o = 0; h < 0 && o < 8; o++) if (owned(c, pouch, s + 0x20, o)) h = o;
+        if (h < 0) { mlog("Mask On/Off: no mask set yet%s", ""); return; }
+        hhs_call5(c, EQUIP_NAME, pouch, str_obj(s + 0x20, masks[h], 0), 3, 0, 0);
+        hhs_call5(c, EQUIP_EVENT, pouch, str_obj(s + 0x20, masks[h], 0), 1, 0, 0);
+        int sh = 0;
+        if (current_mask(c, pouch, s + 0x90, &sh) == h && !sh) hhs_call(c, MASK_TOGGLE, 0, 0);   /* it reads hidden: on */
+        mlog("Mask On/Off: no mask recorded, put on %s", masks[h]);
+        return;
+    }
 #endif
-    if (m == -1 && toggle_last1) { m = (int)toggle_last1 - 1; shown = 0; }
-    if (m < 0) { mlog("Mask On/Off: no mask set yet%s", ""); return; }
-    const uint64_t o = str_obj(s + 0x20, masks[m], 0);
-    if (shown) { hhs_call5(c, CLEAR_MASK, pouch, o, 0, 0, 0); InterlockedExchange(&toggle_last1, m + 1); mlog("Mask On/Off: took off %s", masks[m]); }
-    else { hhs_call5(c, EQUIP_NAME, pouch, o, 3, 0, 0); hhs_call5(c, EQUIP_EVENT, pouch, str_obj(s + 0x20, masks[m], 0), 1, 0, 0); mlog("Mask On/Off: put on %s", masks[m]); }
 }
 void hm_assign(Ctx *c) {   /* calls main+0x33C8ED4 (open), 0x33C9AB4 (close) -> 0x1211C00 */
     const uint64_t screen = c->x[19], lr = c->x[30];
@@ -499,6 +509,7 @@ void hm_assign(Ctx *c) {   /* calls main+0x33C8ED4 (open), 0x33C9AB4 (close) -> 
     mlog("equipped %s", masks[m]);
 #ifdef HM_QUICK_TOGGLE
     note_pick(m);
+#endif
     for (int o = 0; o < 8 && m < 8; o++) {   /* a shop pick is a shop swap: every other shop mask held goes back (amiibo masks untouched) */
         if (o == m) continue;
         const int32_t n = (int32_t)(uint32_t)hhs_call5(c, OWNED_COUNT, pouch, str_obj(s + 0x20, masks[o], 0), 1, 0, 0);
@@ -506,6 +517,7 @@ void hm_assign(Ctx *c) {   /* calls main+0x33C8ED4 (open), 0x33C9AB4 (close) -> 
         hhs_call8(c, REMOVE_FROM_POUCH, pouch, str_obj(s + 0x20, masks[o], 0), (uint64_t)n, 0, 0, 0, 0, 0);
         mlog("swap: returned %s to the shop", masks[o]);
     }
+#ifdef HM_QUICK_TOGGLE
     if (m >= 8) {   /* an amiibo pick holds exactly one amiibo mask: every other one held and obtained (IsGet) goes out; one not obtained stays */
         uint32_t held_a = 0;
         for (int o = 8; o < NMASK; o++) if (owned(c, pouch, s + 0x20, o)) held_a |= 1u << o;
@@ -518,11 +530,11 @@ void hm_assign(Ctx *c) {   /* calls main+0x33C8ED4 (open), 0x33C9AB4 (close) -> 
             mlog("swap: took out %s", masks[o]);
         }
     }
+#endif
     {   /* a pick puts the mask on, even if the record was hidden before */
         int sh = 0; const int now = current_mask(c, pouch, s + 0x90, &sh);
         if (now == m && !sh) { hhs_call(c, MASK_TOGGLE, 0, 0); mlog("the picked mask was hidden: put on%s", ""); }
     }
-#endif
     hhs_scratch_end(c, sp0);
 }
 
@@ -587,12 +599,10 @@ void hm_icon(Ctx *c) {   /* call main+0x33CA28C -> 0xA75EF0: (slot, name object,
     f_80a95ef0(c);
     style_icon(c, slot, 1);
     note_styled(slot);
-#ifdef HM_QUICK_TOGGLE
     {   /* the game's setup leaves a tile's icon frame alone for item -1, so a pooled tile kept its last frame (35 draws the amiibo logo) */
         const uint64_t pat = hhs_u64(slot + TILE_PATTERN);
         if (plausible(pat)) hhs_call_xy(c, SET_FRAME, pat, 0.0f, 0.0f);
     }
-#endif
     const uint64_t part = hhs_u64(slot + 0x80);
     const uint64_t rep = plausible(part) ? hhs_u64(part + 0x30) : 0, sh = plausible(part) ? hhs_u64(part + 0x38) : 0;
     uint64_t sp0; const uint64_t s = hhs_scratch(c, &sp0, 0xc0);

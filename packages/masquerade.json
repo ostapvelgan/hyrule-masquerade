@@ -1,8 +1,8 @@
 {
     "build": "masquerade",
-    "display_version": "1.2",
+    "display_version": "1.3",
     "license_statement": [
-        "Hyrule Masquerade v1.2 (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
+        "Hyrule Masquerade v1.3 (HSML edition) - Hyrule HUD Suite by PixelSage. Copyright (c) 2026 PixelSage.",
         "",
         "Licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0):",
         "    https://creativecommons.org/licenses/by-nc-nd/4.0/",
@@ -22,11 +22,11 @@
         "schema": "hhs-package/1",
         "id": "pixelsage.hyrule-masquerade",
         "name": "Hyrule Masquerade",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "authors": [
             "PixelSage"
         ],
-        "description": "Mask quick select. Hold D-pad Up: the game's Quick Select opens as a mask drawer with every mask the Happy Mask Shop has unlocked. Release on a mask to wear it (swapped into the mask slot if needed); B cancels; Y is Mask On/Off. HSML edition: no game rebuild.",
+        "description": "Mask quick select. Hold D-pad Up: the game's Quick Select opens as a mask drawer with every mask the Happy Mask Shop has unlocked. Release on a mask to wear it (swapped into the mask slot if needed); B cancels; Y is Mask On/Off and the HUD mask icon stays. A pick works like a swap at the Happy Mask Shop (you hold the picked mask, the others go back to the shop's shelves), and the drawer offers what the shop offers at that point of its quest. HSML edition: no game rebuild.",
         "license": {
             "spdx": "CC-BY-NC-ND-4.0",
             "files": [
@@ -79,6 +79,13 @@
                             "level": "gameplay",
                             "date": "2026-12-03",
                             "note": "User play test of the Linux .so on Triforce v0.9.1 built from source, with HSML 2.1.3's native Linux loader: drawer opens with 8 masks, release equips (swapped into the mask slot), B cancels, Y is Mask On/Off, a tap does nothing; together with HUD of Time's and the rupee counter's Linux .so and Hyrule Armory Sync (whose L drawer still works)."
+                        },
+                        {
+                            "platform": "triforce",
+                            "version": "v0.9.2",
+                            "level": "gameplay",
+                            "date": "2026-12-04",
+                            "note": "User play test of the 1.3 Linux .so on Triforce v0.9.2 built from source, with HSML 2.1.3's native Linux loader, on a save where 1.1 had piled up three masks and its Y had cleared the worn mask: Y put a held mask on; the first pick left only the picked mask held and the shop's shelves full; every later pick was a shop swap; Y took the mask off and put it on again with the HUD icon kept; picking the mask just taken off put it on; the icon survives save and reload; together with HUD of Time's and the rupee counter's Linux .so and Hyrule Armory Sync (whose L drawer still works)."
                         }
                     ]
                 }

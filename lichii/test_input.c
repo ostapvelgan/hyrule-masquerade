@@ -208,6 +208,27 @@ int main(void) {
     reset(); open_selector();
     o = step(HM_UP | HM_B, 1); o = step(0, 1);
     CHECK(s.equip_ok == 0 && s.cancels == 1, "qt B: still cancels, nothing equipped");
+#else
+    /* Y: Mask On/Off - R released at once, Y hidden, a toggle requested for the close; D-pad Up never reaches the game */
+    reset(); open_selector();
+    step(HM_UP | RSTICK, 1);
+    o = step(HM_UP | HM_Y, 1); CHECK(!(o & HM_R) && !(o & HM_Y) && !(o & HM_UP) && s.phase == HM_DONE, "Y: R released, Y and Up hidden");
+    CHECK(s.equip_ok == 0 && s.toggles == 1 && s.toggle_req == 1, "Y: a toggle is requested, nothing equipped by the close");
+    int ups = 0;
+    for (int i = 0; i < 40; i++) {
+        o = step(HM_UP | HM_Y, 1);
+        CHECK(!(o & HM_R) && !(o & HM_Y), "Y: no R and no Y while the buttons stay held");
+        if (o & HM_UP) ups++;
+    }
+    CHECK(ups == 0 && s.phase == HM_DONE, "Y: no D-pad Up is ever replayed; waiting for Up's release");
+    o = step(HM_Y, 1); CHECK(!(o & HM_Y) && s.phase == HM_IDLE, "Y: Up released, Y still hidden while held");
+    o = step(0, 1);    CHECK(o == 0 && s.hide_y == 0, "Y released: nothing left hidden");
+    o = step(HM_Y, 1); CHECK(o == HM_Y, "a later Y press reaches the game (item button)");
+    step(0, 1);
+
+#endif
+
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)   /* Standard's HSML build reads the same schedule */
     /* the shop's schedule (masks: 0 Keaton, 1 Skull, 2 Spooky, 3 Bunny, 4 Goron, 5 Zora, 6 Gerudo, 7 Truth) */
     {
         const uint32_t K = HM_SHOP_KEATON_OPEN, T = HM_SHOP_TRUTH_DEMO;
@@ -239,24 +260,6 @@ int main(void) {
         CHECK(hm_shop_listed(16, K, 3, 0x02) == 0xFF, "shop: the owed mask is still listed when held");
         CHECK(hm_shop_listed(16, K, -1, 0) != hm_shop_listed(16, K, 3, 0), "shop: negative - the owed index changes the list");
     }
-#else
-    /* Y: Mask On/Off - R released at once, Y hidden, a toggle requested for the close; D-pad Up never reaches the game */
-    reset(); open_selector();
-    step(HM_UP | RSTICK, 1);
-    o = step(HM_UP | HM_Y, 1); CHECK(!(o & HM_R) && !(o & HM_Y) && !(o & HM_UP) && s.phase == HM_DONE, "Y: R released, Y and Up hidden");
-    CHECK(s.equip_ok == 0 && s.toggles == 1 && s.toggle_req == 1, "Y: a toggle is requested, nothing equipped by the close");
-    int ups = 0;
-    for (int i = 0; i < 40; i++) {
-        o = step(HM_UP | HM_Y, 1);
-        CHECK(!(o & HM_R) && !(o & HM_Y), "Y: no R and no Y while the buttons stay held");
-        if (o & HM_UP) ups++;
-    }
-    CHECK(ups == 0 && s.phase == HM_DONE, "Y: no D-pad Up is ever replayed; waiting for Up's release");
-    o = step(HM_Y, 1); CHECK(!(o & HM_Y) && s.phase == HM_IDLE, "Y: Up released, Y still hidden while held");
-    o = step(0, 1);    CHECK(o == 0 && s.hide_y == 0, "Y released: nothing left hidden");
-    o = step(HM_Y, 1); CHECK(o == HM_Y, "a later Y press reaches the game (item button)");
-    step(0, 1);
-
 #endif
 
     /* gate closed at the press (menus, events): untouched for the whole press, even past the hold time */

@@ -3,7 +3,7 @@
 Download from GameBanana (see `RELEASES.md`). Install **one** variant per mod.
 
 ## Variants
-Standard: hold D-pad Up for the mask drawer, Y = Mask On/Off. Quick Toggle + Amiibo (1.2, its own ZIP): tap D-pad Up = the game's mask on/off;
+Standard: hold D-pad Up for the mask drawer, Y = Mask On/Off (the HUD mask icon stays). A pick works like a swap at the Happy Mask Shop (you hold the picked mask, the others go back to the shop's shelves), and the drawer offers what the shop itself offers at that point of its quest. Quick Toggle + Amiibo (since 1.2, its own ZIP): tap D-pad Up = the game's mask on/off;
 hold 200 ms = the drawer, release on a mask to wear it, B cancels; Y = the game's Sort; the HUD mask icon is never cleared. Install one of the two.
 Quick Toggle + Amiibo picks work like a shop swap and follow the shop's quest schedule; it supports the amiibo masks (each is listed once you have scanned
 your own amiibo in the game and picked the mask up; a pick swaps it in for the amiibo mask held before, which stays in the drawer) and is compatible with the Majora's Mask mod.

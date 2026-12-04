@@ -13,9 +13,9 @@ compatibility, regular pull-request review, or ongoing support for upstream upda
 
 > **Released.** Downloads: https://gamebanana.com/mods/744088 · Source · License: MIT + GPL-3.0-or-later parts (see `NOTICE.md`).
 
-A mask quick select: hold D-pad Up and the game's own Quick Select opens as a drawer with the eight masks the Happy Mask Shop has unlocked (Keaton, Skull, Spooky, Bunny Hood, Goron, Zora, Gerudo, Mask of Truth). Aim, release to wear; B cancels; Y = Mask On/Off.
+A mask quick select: hold D-pad Up and the game's own Quick Select opens as a drawer with the eight masks the Happy Mask Shop has unlocked (Keaton, Skull, Spooky, Bunny Hood, Goron, Zora, Gerudo, Mask of Truth). Aim, release to wear; B cancels; Y = Mask On/Off, and the HUD mask icon stays. A pick works like a swap at the Happy Mask Shop: you hold the picked mask and the others go back to the shop's shelves. The drawer offers what the shop itself offers at that point of its quest.
 
-### Quick Toggle + Amiibo variant (1.2)
+### Quick Toggle + Amiibo variant (since 1.2)
 A one-button alternative to Standard; install one or the other, not both.
 
 > **Amiibo masks need your own amiibo.** This variant gives you no amiibo mask. An amiibo mask appears in the drawer only after you scan your own amiibo (a figure, or your own amiibo file) with the game's amiibo item and pick up the mask the game drops. Until then the drawer shows only the shop masks: that is expected, not a bug. How: see *Getting an amiibo mask in the game* below.
@@ -37,7 +37,7 @@ A one-button alternative to Standard; install one or the other, not both.
 | Lichii (Switch 2 emulator, build 177) | AArch64 `subsdk` module + IPS32 patch (`lichii/`) | existing release; reduced maintenance |
 | Longshot (PC recompilation) via the HSML loader | Windows DLL loaded by HSML (`hsml/`) | existing release; reduced maintenance |
 | Hookshot | same HSML DLL (played during development) | no |
-| Triforce (Linux) via HSML's native Linux loader | native `.so` loaded by HSML (`hsml/`, built by CI; see `BUILDING.md`) | version 1.2, not yet published (Standard and Quick Toggle + Amiibo) |
+| Triforce (Linux) via HSML's native Linux loader | native `.so` loaded by HSML (`hsml/`, built by CI; see `BUILDING.md`) | version 1.3, not yet published (Standard and Quick Toggle + Amiibo) |
 | ReLink, other ports | community ports welcome — see `docs/PORTING.md` | no |
 
 ## Repository layout

@@ -38,9 +38,13 @@ uint32_t hm_input_step(HmInput *s, uint32_t held, uint64_t now, uint64_t hold, i
    not a new press (the game derives about three controllers from the main one an update later; they carry its Up). The module
    calls this before stepping and leaves such an update untouched. */
 int hm_up_not_new(const HmInput *s, uint32_t held, uint32_t prev);
+#endif
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)   /* the HSML build (both variants) reads the Happy Mask Shop's own schedule; the Lichii build does not */
 #define HM_SHOP_KEATON_OPEN 1u   /* GameData bool 0x19898D14 (the Castle Town gate guard opening) */
 #define HM_SHOP_TRUTH_DEMO  2u   /* GameData bool 3306404271 (the first Mask of Truth hand-over scene is playing) */
 uint32_t hm_shop_listed(int step, uint32_t flags, int32_t owed, uint32_t held);
+#endif
+#ifdef HM_QUICK_TOGGLE
 /* Amiibo masks (mask indices 8..10, bits 0x700 of the held / obtained words). "Obtained" = the game's own GameData bool
    IsGet.Armor_Child_Mask_Amiibo<n> (murmur3 of that name) reads true; "held" = in the pouch now. */
 #define HM_AMIIBO_FIRST 8
