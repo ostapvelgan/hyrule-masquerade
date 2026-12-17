@@ -15,13 +15,37 @@ compatibility, regular pull-request review, or ongoing support for upstream upda
 
 A mask quick select: hold D-pad Up and the game's own Quick Select opens as a drawer with the eight masks the Happy Mask Shop has unlocked (Keaton, Skull, Spooky, Bunny Hood, Goron, Zora, Gerudo, Mask of Truth). Aim, release to wear; B cancels; Y = Mask On/Off.
 
+### Quick Toggle + Amiibo variant (1.2)
+A one-button alternative to Standard; install one or the other, not both.
+
+> **Amiibo masks need your own amiibo.** This variant gives you no amiibo mask. An amiibo mask appears in the drawer only after you scan your own amiibo (a figure, or your own amiibo file) with the game's amiibo item and pick up the mask the game drops. Until then the drawer shows only the shop masks: that is expected, not a bug. How: see *Getting an amiibo mask in the game* below.
+
+- Tap D-pad Up (under 200 ms): the game's own on/off for the item in the quick slot, a mask or the Lens of Truth. The item stays recorded, so its HUD icon stays.
+- Hold D-pad Up (200 ms): the quick select opens as a drawer of masks, with the Lens of Truth as the last tile when you own it (child or adult, also with an empty magic meter). It opens on the quick slot's current item. Aim and release to wear a different mask; B cancels.
+- A marks the tile under the cursor with Equip or Unequip; the drawer stays open and the game never sees the A. Press A again to flip the choice; A on another tile moves the mark there. Only the release of D-pad Up carries the choice out, and only while the cursor is on the marked tile: a release on any other tile is a plain release, and the mark is dropped. B cancels everything.
+  - Mask, Equip: you wear it. Mask, Unequip: it is armed but hidden (the quick slot holds it, it is not on your face, so a tap puts it on). A worn mask that you Unequip comes off and stays armed.
+  - Lens, Equip: it is armed and switched on with the game's own toggle, so the game's rules apply (it drains magic; with none, or where the Lens is refused, it stays armed and off). Lens, Unequip: it is armed and off, and switched off if it was on.
+  - The first A gives Unequip on the worn mask, on any other mask, and on the Lens while it is on; it gives Equip on the armed, hidden mask and on the Lens while it is off or not the current item.
+- A plain release (no A pressed) on the current item changes nothing: the worn mask, the armed hidden mask, the Lens while on, or the armed Lens while off. On another mask it wears it; on the Lens it arms it, off, and spends no magic.
+- The prompt: the "Select" prompt shows the right stick and A, and reads "Select / Equip" or "Select / Unequip": what A does next on the tile under the cursor. On the Lens of Truth, "Equip" is followed by "Consumes magic." in the green the game uses for magic costs in its own descriptions. The words are English in every language; "Select" is the game's own text.
+- The tile looks follow what the release will leave: blue = worn, or on; light brown = armed but hidden, or off; every other tile normal. They change at each A. Each A plays the tile's Assign animation and the Equipment screen's own sound for the choice: its mask Equip / Unequip sounds for masks (amiibo masks included), its Lens sounds for the Lens. The top-left quick slot is drawn by the game as before (dark when armed, blue when on), and after a release that changes it, it bounces as it does for a tap.
+- Sounds at the release: a release that changes something plays the Equipment screen's sound for what it did, in place of the drawer's close sound (a plain release on the Lens arms it off: the Lens Unequip sound). A release that carries out the choice you marked with A plays only the plain close, since the A already sounded; a release that changes nothing plays the plain close.
+- A pick works like a swap at the Happy Mask Shop and follows the shop's quest schedule. Amiibo masks you have scanned and picked up (see the note above) come after the shop masks, and the Lens of Truth comes last. One head item is held at a time: the Lens and a mask replace each other, as in the Equipment screen. One amiibo mask is in the inventory at a time: picking one swaps it in for the one held before, which stays in the drawer. A plain release on the Lens takes no mask out of the inventory. Compatible with the Majora's Mask mod, whose mask appears once picked up.
+- Y in the drawer is the game's own Sort; in By Recently Selected, an item you equipped or unequipped counts as a pick like any other.
+
+#### Getting an amiibo mask in the game
+1. Turn amiibo on: System tab > Options > Game tab > amiibo, and enable it. It then reads "amiibo enabled".
+2. On Triforce: put your own amiibo file in the game folder's `amiibo` folder. Then go to System tab > Options > System tab (Triforce's own) > NFC tag, pick your figure file and press Scan. It then reads "waiting".
+3. Select the amiibo item (the amiibo logo) with R, then use it with ZR on clear, open ground.
+4. Pick up the mask the game drops. From then on it is in the drawer.
+
 ## Platforms
 | Platform | Implementation | Release status |
 |---|---|---|
 | Lichii (Switch 2 emulator, build 177) | AArch64 `subsdk` module + IPS32 patch (`lichii/`) | existing release; reduced maintenance |
 | Longshot (PC recompilation) via the HSML loader | Windows DLL loaded by HSML (`hsml/`) | existing release; reduced maintenance |
 | Hookshot | same HSML DLL (played during development) | no |
-| Triforce (Linux) via HSML's native Linux loader | native `.so` loaded by HSML (`hsml/`, built by CI; see `BUILDING.md`) | version 1.1, not yet published |
+| Triforce (Linux) via HSML's native Linux loader | native `.so` loaded by HSML (`hsml/`, built by CI; see `BUILDING.md`) | version 1.2, not yet published (Standard and Quick Toggle + Amiibo) |
 | ReLink, other ports | community ports welcome — see `docs/PORTING.md` | no |
 
 ## Repository layout

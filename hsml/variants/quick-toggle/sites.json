@@ -1,0 +1,53 @@
+{
+  "mod": "Hyrule Masquerade, Quick Toggle + Amiibo",
+  "about": "Sites only the Quick Toggle + Amiibo variant adds (the Standard build's table is unchanged). One entry hook: the shortcut screen's own open method (main+0x33F9500; x0 is the screen, its outer layout is at +0x28). It only records them, for the drawer prompt. The tile looks: one call site in the tile setup (main+0x33CA504 -> 0x33BCE60), the cursor update (main+0x33C9270, replaced, the stock update runs first) and the close's two calls (0x33C9B9C -> 0x33BCE60, 0x33C9BA4 -> 0x33BCF90).",
+  "sites": [
+    {
+      "id": "shortcut_open",
+      "kind": "entry",
+      "function": "0x33F9500",
+      "host": "hm_shortcut_open"
+    },
+    {
+      "id": "tile_equip",
+      "kind": "call",
+      "at": "0x33CA504",
+      "target": "0x33BCE60",
+      "host": "hm_tile_equip"
+    },
+    {
+      "id": "grid_update",
+      "kind": "entry",
+      "function": "0x33C9270",
+      "replace": true,
+      "host": "hm_grid_update"
+    },
+    {
+      "id": "close_state",
+      "kind": "call",
+      "at": "0x33C9B9C",
+      "target": "0x33BCE60",
+      "host": "hm_close_state"
+    },
+    {
+      "id": "close_assign",
+      "kind": "call",
+      "at": "0x33C9BA4",
+      "target": "0x33BCF90",
+      "host": "hm_close_assign"
+    },
+    {
+      "id": "head_update",
+      "kind": "entry",
+      "function": "0x2D4970",
+      "host": "hm_head_update"
+    },
+    {
+      "id": "head_using",
+      "kind": "call",
+      "at": "0x2D4D94",
+      "target": "0x33BACF0",
+      "host": "hm_head_using"
+    }
+  ]
+}

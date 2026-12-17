@@ -1,4 +1,9 @@
 
+## 2026-12-04 - version 1.2 (not yet published)
+
+- Quick Toggle + Amiibo variant added (`packages/masquerade-quick-toggle.json`); CI packs a ZIP per variant. Version 1.2 is set in `mods.json`
+  and the generated site table, so both variants' binaries report it. Documented in `README.md`, `INSTALL.md`, `RELEASES.md`, `KNOWN_ISSUES.md`.
+
 ## 2026-11-22 - HSML edition v1.0 (build 1)
 
 - Source: `hsml/hm_hsml.c` (port of lichii/hm_module.c v1.0) + `lichii/hm_input.c` unchanged; sites `hsml/masquerade-sites.json`

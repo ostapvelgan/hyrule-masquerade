@@ -1,6 +1,6 @@
 # Builds and runs the Linux load test (tests/load_test.c) against build/out/masquerade/<variant>/HyruleMasquerade.so (run build.ps1 -Config mods.json -OutRoot build first).
 # One line per check per variant; exits non-zero on any failure. Linux only (gcc, the .so files).
-param([string]$Variants = 'standard', [string]$BuildDir = '', [string]$ExtraDefine = '')   # -ExtraDefine: a gcc flag added to the host build (the red check uses -DEXPECT_HOOKS=15)
+param([string]$Variants = 'standard,quick-toggle', [string]$BuildDir = '', [string]$ExtraDefine = '')   # -ExtraDefine: a gcc flag added to the host build (the red check uses -DEXPECT_HOOKS=15)
 $ErrorActionPreference = 'Stop'
 $rt = Split-Path -Parent $PSScriptRoot
 $root = Split-Path -Parent (Split-Path -Parent $rt)   # the repository: mods.json, build/

@@ -56,7 +56,7 @@ foreach ($m in $cfg.mods) {
         $out = Join-Path $outBase ((Wp "{0}\{1}\{2}") -f $(if ($Diag) { 'out-diag' } else { 'out' }), $m.id, $v.id)
         $gen = Join-Path $outBase ((Wp "gen\{0}_{1}_sites.c") -f $m.id, $v.id)
         New-Item -ItemType Directory -Force -Path $out | Out-Null
-        $genArgs = @('-I', (Join-Path $rt (Wp 'tools\gen_sites.py')), '--sites') + @($m.sites | ForEach-Object { Resolve-Rel $_ }) +
+        $genArgs = @('-I', (Join-Path $rt (Wp 'tools\gen_sites.py')), '--sites') + @(@($m.sites) + @($v.sites) | Where-Object { $_ } | ForEach-Object { Resolve-Rel $_ }) +   # a variant may add sites of its own (mods.json variants[].sites)
                    @('--sources') + @($m.sources | Where-Object { $_.StartsWith('src:') -or $m.stub_all_sources } | ForEach-Object { Resolve-Rel $_ }) +
                    @('--name', $m.name, '--version', $m.version, '--variant', $v.label, '--out', $gen)
         if ($m.prepare) { $genArgs += @('--prepare', $m.prepare) }

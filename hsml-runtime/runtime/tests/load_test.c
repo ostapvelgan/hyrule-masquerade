@@ -30,12 +30,21 @@ const HhsRtMod hhs_rt_mod = {"Harness", "1", "x", hooks, 1, host_symbols, NULL};
 #ifndef EXPECT_HOOKS
 #define EXPECT_HOOKS 14   /* (the spec: 20 sites = 12 callee hooks + 2 entry_replace hooks) */
 #endif
+/* the Quick Toggle + Amiibo variant adds one entry hook (its own sites file); expect_hooks/expect_entry are set from the variant name */
+static int expect_hooks = EXPECT_HOOKS, expect_entry = 0, expect_callee = 12, expect_replace = 2;
 
 /* stubs for what the generated table (linked here only to read hhs_rt_mod) refers to */
 volatile LONG hhs_rt_active;
 A64Fn a64_lookup(uint64_t a) { (void)a; return NULL; }
 int hm_name(Ctx *c) { (void)c; return 0; }
 int hm_open_check(Ctx *c) { (void)c; return 0; }
+void hm_shortcut_open(Ctx *c) { (void)c; }   /* the Quick Toggle variant only, with the four below */
+void hm_tile_equip(Ctx *c) { (void)c; }
+int hm_grid_update(Ctx *c) { (void)c; return 0; }
+void hm_close_state(Ctx *c) { (void)c; }
+void hm_close_assign(Ctx *c) { (void)c; }
+void hm_head_update(Ctx *c) { (void)c; }
+void hm_head_using(Ctx *c) { (void)c; }
 void hm_array(Ctx *c) { (void)c; }
 void hm_assign(Ctx *c) { (void)c; }
 void hm_build(Ctx *c) { (void)c; }
@@ -170,7 +179,7 @@ static void shm_checks(const char *so) {
     fail_shm = 1;
     r = run_init(so, HSML_VERSION, sizeof(HsmlApi), NULL);
     fail_shm = 0;
-    result(v, "shm_open failing: init still succeeds, hooks set, no segment", r == 1 && hook_calls == EXPECT_HOOKS && seg_stat(me, &st) != 0, "");
+    result(v, "shm_open failing: init still succeeds, hooks set, no segment", r == 1 && hook_calls == expect_hooks && seg_stat(me, &st) != 0, "");
     seg_cleanup();
 }
 
@@ -185,6 +194,7 @@ int main(int argc, char **argv) {
     }
     if (argc != 3) { fprintf(stderr, "usage: load_test <variant> <so> | --shm <so> | --callsite <so>\n"); return 2; }
     const char *v = argv[1], *so = argv[2];
+    if (!strcmp(v, "quick-toggle")) { expect_hooks = EXPECT_HOOKS + 6; expect_entry = 2; expect_callee = 15; expect_replace = 3;   /* + 2 callee hooks (0x33BCE60, 0x33BCF90) + 1 entry_replace (0x33C9270) + 1 entry (0x2D4970) + 1 callee hook (0x2D4D94 -> 0x33BACF0) */ }
     result(v, "loads and exports HsmlInit", run_init(so, HSML_VERSION, sizeof(HsmlApi), NULL) >= 0, "");
     result(v, "wrong API version (0) refused", run_init(so, 0, sizeof(HsmlApi), NULL) == 0 && hook_calls == 0, "");
     result(v, "short API size refused", run_init(so, HSML_VERSION, offsetof(HsmlApi, HookHost), NULL) == 0 && hook_calls == 0, "");
@@ -196,20 +206,21 @@ int main(int argc, char **argv) {
     static const char *const optional[] = {"hos_mem_region", "hos_main_build_id"};
     for (size_t i = 0; i < sizeof optional / sizeof *optional; i++) {
         char name[96]; snprintf(name, sizeof name, "optional host symbol %s absent: init still succeeds", optional[i]);
-        result(v, name, run_init(so, HSML_VERSION, sizeof(HsmlApi), optional[i]) == 1 && hook_calls == EXPECT_HOOKS, "");
+        result(v, name, run_init(so, HSML_VERSION, sizeof(HsmlApi), optional[i]) == 1 && hook_calls == expect_hooks, "");
     }
     const int r = run_init(so, HSML_VERSION, sizeof(HsmlApi), NULL);
     result(v, "init succeeds with every symbol present", r == 1, logbuf);
-    char detail[128]; snprintf(detail, sizeof detail, "%d Hook call(s), expected %d", hook_calls, EXPECT_HOOKS);
-    result(v, "exactly the expected number of hooks", hook_calls == EXPECT_HOOKS && hhs_rt_mod.nhooks == EXPECT_HOOKS, detail);
-    int callee = 0, replace = 0, other = 0;   /* kinds from the table: 12 callee hooks (18 call sites) and 2 whole-function replacements */
+    char detail[128]; snprintf(detail, sizeof detail, "%d Hook call(s), expected %d", hook_calls, expect_hooks);
+    result(v, "exactly the expected number of hooks", hook_calls == expect_hooks && hhs_rt_mod.nhooks == expect_hooks, detail);
+    int callee = 0, replace = 0, entry = 0, other = 0;   /* kinds from the table: 12 callee hooks (18 call sites) and 2 whole-function replacements */
     for (int i = 0; i < hhs_rt_mod.nhooks; i++) {
         if (hhs_rt_mod.hooks[i].kind == HHS_RT_CALLEE) callee++;
         else if (hhs_rt_mod.hooks[i].kind == HHS_RT_ENTRY_REPLACE) replace++;
+        else if (hhs_rt_mod.hooks[i].kind == HHS_RT_ENTRY) entry++;
         else other++;
     }
-    snprintf(detail, sizeof detail, "%d callee, %d entry_replace, %d other", callee, replace, other);
-    result(v, "hook kinds: 12 callee + 2 entry_replace, no call-site patches", callee == 12 && replace == 2 && other == 0, detail);
+    snprintf(detail, sizeof detail, "%d callee, %d entry_replace, %d entry, %d other", callee, replace, entry, other);
+    result(v, "hook kinds: 12 callee + 2 entry_replace (+ 1 entry in Quick Toggle), no call-site patches", callee == expect_callee && replace == expect_replace && entry == expect_entry && other == 0, detail);
     for (int i = 0; i < hhs_rt_mod.nhooks && i < hook_calls && i < 32; i++) {
         char nm[160]; snprintf(nm, sizeof nm, "hook %d: f_%llx (%s)", i + 1, (unsigned long long)hook_guest[i], hhs_rt_mod.hooks[i].sites);
         result(v, nm, hook_guest[i] == hhs_rt_mod.hooks[i].guest, hhs_rt_mod.hooks[i].kind == HHS_RT_CALLEE ? "callee" : "entry_replace");
