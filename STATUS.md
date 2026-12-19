@@ -1,4 +1,11 @@
 
+## 2026-12-04 - version 1.3 (not yet published)
+
+- Standard's fix: Y keeps the mask recorded (HUD icon stays), picks swap like the Happy Mask Shop, the drawer follows the shop's quest schedule.
+  Both variants (2026-12-19): D-pad Up is left to the game while another Quick Select drawer is open; Quick Toggle + Amiibo's opening
+  cursor tile has its look from the first frame. Version 1.3 is set in `mods.json`, the generated site table, both package templates and the log lines.
+  Documented in `README.md`, `INSTALL.md`, `RELEASES.md`, `KNOWN_ISSUES.md`. The 1.3 play test entry in `packages/masquerade.json` is still to be recorded.
+
 ## 2026-12-04 - version 1.2 (not yet published)
 
 - Quick Toggle + Amiibo variant added (`packages/masquerade-quick-toggle.json`); CI packs a ZIP per variant. Version 1.2 is set in `mods.json`

@@ -366,6 +366,27 @@ int main(void) {
     step(HM_UP | HM_A, 1); step(0, 1);
     { int ups = 0; for (int i = 0; i < 60; i++) { o = step(0, 1); if (o & HM_UP) ups++; }
       CHECK(ups == 0, "qt A tap: negative - no request, no tap"); }
+#else
+    /* Y: Mask On/Off - R released at once, Y hidden, a toggle requested for the close; D-pad Up never reaches the game */
+    reset(); open_selector();
+    step(HM_UP | RSTICK, 1);
+    o = step(HM_UP | HM_Y, 1); CHECK(!(o & HM_R) && !(o & HM_Y) && !(o & HM_UP) && s.phase == HM_DONE, "Y: R released, Y and Up hidden");
+    CHECK(s.equip_ok == 0 && s.toggles == 1 && s.toggle_req == 1, "Y: a toggle is requested, nothing equipped by the close");
+    int ups = 0;
+    for (int i = 0; i < 40; i++) {
+        o = step(HM_UP | HM_Y, 1);
+        CHECK(!(o & HM_R) && !(o & HM_Y), "Y: no R and no Y while the buttons stay held");
+        if (o & HM_UP) ups++;
+    }
+    CHECK(ups == 0 && s.phase == HM_DONE, "Y: no D-pad Up is ever replayed; waiting for Up's release");
+    o = step(HM_Y, 1); CHECK(!(o & HM_Y) && s.phase == HM_IDLE, "Y: Up released, Y still hidden while held");
+    o = step(0, 1);    CHECK(o == 0 && s.hide_y == 0, "Y released: nothing left hidden");
+    o = step(HM_Y, 1); CHECK(o == HM_Y, "a later Y press reaches the game (item button)");
+    step(0, 1);
+
+#endif
+
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)   /* Standard's HSML build reads the same schedule */
     /* the shop's schedule (masks: 0 Keaton, 1 Skull, 2 Spooky, 3 Bunny, 4 Goron, 5 Zora, 6 Gerudo, 7 Truth) */
     {
         const uint32_t K = HM_SHOP_KEATON_OPEN, T = HM_SHOP_TRUTH_DEMO;
@@ -397,24 +418,6 @@ int main(void) {
         CHECK(hm_shop_listed(16, K, 3, 0x02) == 0xFF, "shop: the owed mask is still listed when held");
         CHECK(hm_shop_listed(16, K, -1, 0) != hm_shop_listed(16, K, 3, 0), "shop: negative - the owed index changes the list");
     }
-#else
-    /* Y: Mask On/Off - R released at once, Y hidden, a toggle requested for the close; D-pad Up never reaches the game */
-    reset(); open_selector();
-    step(HM_UP | RSTICK, 1);
-    o = step(HM_UP | HM_Y, 1); CHECK(!(o & HM_R) && !(o & HM_Y) && !(o & HM_UP) && s.phase == HM_DONE, "Y: R released, Y and Up hidden");
-    CHECK(s.equip_ok == 0 && s.toggles == 1 && s.toggle_req == 1, "Y: a toggle is requested, nothing equipped by the close");
-    int ups = 0;
-    for (int i = 0; i < 40; i++) {
-        o = step(HM_UP | HM_Y, 1);
-        CHECK(!(o & HM_R) && !(o & HM_Y), "Y: no R and no Y while the buttons stay held");
-        if (o & HM_UP) ups++;
-    }
-    CHECK(ups == 0 && s.phase == HM_DONE, "Y: no D-pad Up is ever replayed; waiting for Up's release");
-    o = step(HM_Y, 1); CHECK(!(o & HM_Y) && s.phase == HM_IDLE, "Y: Up released, Y still hidden while held");
-    o = step(0, 1);    CHECK(o == 0 && s.hide_y == 0, "Y released: nothing left hidden");
-    o = step(HM_Y, 1); CHECK(o == HM_Y, "a later Y press reaches the game (item button)");
-    step(0, 1);
-
 #endif
 
 #ifdef HM_QUICK_TOGGLE
@@ -590,7 +593,44 @@ int main(void) {
     o = step(0, 1);    CHECK(o == 0, "player's own R release: untouched");
     o = step(HM_Y, 1); CHECK(o == HM_Y, "player's own Y: untouched");
 
-#ifdef HM_QUICK_TOGGLE
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)   /* the close sound: the HSML builds only */
+    /* another Quick Select drawer is open (R, Sync's L, the boots drawer): D-pad Up is the game's, whole press, no replay */
+    CHECK(hm_gate(1, 0) == 1 && hm_gate(0, 0) == 0 && hm_gate(1, 1) == 0 && hm_gate(0, 1) == 0, "drawer guard: the gate is gameplay and no other drawer open");
+    { reset(); uint32_t o = 0xFFFFFFFFu; int same = 1;
+      for (int i = 0; i < 60; i++) { o = step(HM_UP | HM_STICKS, hm_gate(1, 1)); if (o != (HM_UP | HM_STICKS)) same = 0; }
+      CHECK(same && s.phase == HM_PASS && s.opens == 0, "drawer guard: held Up with another drawer open passes untouched every frame, no open");
+      for (int i = 0; i < 40; i++) { o = step(HM_UP, hm_gate(1, 1)); if (o != HM_UP) same = 0; }
+      CHECK(same, "drawer guard: still untouched after a long hold (repeat reaches the game)");
+      o = step(0, hm_gate(1, 1)); CHECK(o == 0 && s.phase == HM_IDLE, "drawer guard: the release is not turned into a replayed tap");
+      for (int i = 0; i < 40; i++) { o = step(0, hm_gate(1, 1)); if (o != 0) same = 0; }
+      CHECK(same && s.taps == 0, "drawer guard: no tap replayed after the release"); }
+    { reset(); uint32_t o = 0;   /* a short press with another drawer open is not held back either (it would be hidden, then replayed, without the guard) */
+      for (int i = 0; i < 3; i++) o = step(HM_UP, hm_gate(1, 1));
+      CHECK(o == HM_UP, "drawer guard: a short press reaches the game at once");
+      o = step(0, hm_gate(1, 1)); CHECK(o == 0 && s.taps == 0, "drawer guard: a short press release: nothing replayed"); }
+    /* negative: the same press with no other drawer open is Masquerade's (hidden, then opens), so the guard bites */
+    { reset(); uint32_t o = 0xFFFFFFFFu; for (int i = 0; i < 3; i++) o = step(HM_UP, hm_gate(1, 0));
+      CHECK(!(o & HM_UP) && s.phase == HM_PENDING, "drawer guard (negative): without another drawer, Up is hidden as before");
+      o = open_selector(); CHECK(s.phase == HM_OPEN && (o & HM_R), "drawer guard (negative): and the hold still opens the mask drawer"); }
+    /* sticky flag: a drawer's close that no hook saw (cancel, Sync's own close) must not keep Up away from the mask drawer.
+       The update runs once per pad (composite, children, stubs): the opening buttons are looked for across all calls, in time. */
+    { const uint64_t W = 100000000ULL, F = 16000000ULL; uint64_t last = 0, t = F; int ok = 1;
+      const uint32_t shoulders[] = { 1u << 12, 1u << 13, 1u << 14, 1u << 15, 1u << 17 };
+      for (int i = 0; i < 5; i++) { last = 0; t += F; if (!hm_other_open(1, shoulders[i] | HM_UP, t, &last, W)) ok = 0; }
+      CHECK(ok, "drawer guard: the flag stands while an opening button (L, R, ZL, ZR, D-pad Down) is held");
+      last = 0; t = F; int kept = 1;   /* alternating pads: one carries L, the next only Up (and a stub carries 0), every frame, 2 s */
+      for (int i = 0; i < 125; i++) { t += F; if (!hm_other_open(1, (1u << 13) | HM_UP, t, &last, W)) kept = 0;
+        if (!hm_other_open(1, HM_UP, t, &last, W)) kept = 0; if (!hm_other_open(1, 0, t, &last, W)) kept = 0; }
+      CHECK(kept, "drawer guard: pads without the button between pads with it do not drop the flag");
+      int gone = 0; for (int i = 0; i < 10; i++) { t += F; if (!hm_other_open(1, HM_UP, t, &last, W)) { gone = 1; break; } }
+      CHECK(gone, "drawer guard (sticky): the flag is dead once no pad had an opening button for 100 ms (cancel, then release)");
+      CHECK(!hm_other_open(1, HM_UP | HM_B, t + 5 * F, &last, W) && !hm_other_open(1, 0, t + 50 * F, &last, W), "drawer guard (sticky): and stays dead");
+      last = 0; CHECK(!hm_other_open(1, HM_UP, F, &last, W), "drawer guard (sticky): no opening button ever seen: no flag");
+      last = 100 * F; CHECK(!hm_other_open(1, 0, 50 * F, &last, W), "drawer guard: a clock that went back (now < last) is not a fresh button, no wrap");
+      last = 0; CHECK(!hm_other_open(0, 1u << 14, F, &last, W), "drawer guard: no flag, no other drawer");
+      reset(); uint32_t o = 0xFFFFFFFFu; for (int i = 0; i < 3; i++) o = step(HM_UP, hm_gate(1, 0));
+      CHECK(!(o & HM_UP) && s.phase == HM_PENDING, "drawer guard (sticky): a stuck flag after the shoulder is let go: Up is Masquerade's again");
+      o = open_selector(); CHECK(s.phase == HM_OPEN && (o & HM_R), "drawer guard (sticky): and the hold opens the mask drawer"); }
     /* the close sound */
     CHECK(!hm_close_changed(3, 1, 3, 1, 0), "close sound: same mask, same shown state: unchanged");
     CHECK(hm_close_changed(3, 1, 4, 1, 0), "close sound: a different mask: changed");
@@ -603,7 +643,9 @@ int main(void) {
     CHECK(hm_close_local(1, 5, 7) == 5, "close local: changed keeps a different local");
     CHECK(hm_close_local(1, 7, 7) != 7, "close local: changed with an equal local gives another value");
     CHECK(hm_close_local(1, 0, 0xFFFFFFFFu) == 0 && hm_close_local(1, 0xFFFFFFFFu, 0xFFFFFFFFu) != 0xFFFFFFFFu, "close local: edge values");
+#endif
 
+#ifdef HM_QUICK_TOGGLE
     /* the release sound (Quick Toggle): every row of hm_release_sound */
     { HmRelSound r;
       r = hm_release_sound(HM_RC_MASK_OFF, 4, 0, 1);   CHECK(r.act == HM_RS_SOUND && r.kind == HM_SND_MASK && r.before == 2, "release sound: Mask Unequip: the mask sound, state before 2");

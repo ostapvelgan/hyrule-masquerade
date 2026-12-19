@@ -11,6 +11,8 @@ Version 1.1 (not yet published): adds a native Linux `.so` beside the Windows DL
 
 Version 1.2 (not yet published): adds the Quick Toggle + Amiibo variant (its own ZIP, DLL and `.so`, tap D-pad Up for the game's mask on/off, hold for the drawer); CI packs both variants. Standard's behavior is unchanged.
 
+Version 1.3 (not yet published): fixes Standard's two problems on Linux: Y (Mask On/Off) keeps the HUD mask icon, and a pick works like a swap at the Happy Mask Shop, so the shop's shelves keep their masks and the drawer offers what the shop offers. Masquerade now leaves D-pad Up to the game while another Quick Select drawer (R, Armory Sync's L, the boots drawer) is open, so holding Up scrolls them (both variants). In Quick Toggle + Amiibo the drawer's opening cursor tile shows its light brown / blue look from the first frame.
+
 Source correspondence and reproducibility: see `docs/SOURCE_STATUS.md`.
 
 ## GitHub preservation releases

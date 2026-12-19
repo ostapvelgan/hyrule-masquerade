@@ -40,19 +40,31 @@ typedef struct {
 } HmInput;
 
 uint32_t hm_input_step(HmInput *s, uint32_t held, uint64_t now, uint64_t hold, int gate);
-#ifdef HM_QUICK_TOGGLE
 /* The drawer's close sound: the close function plays the item-change sound (double pop) when its local differs from the R item w20 it read
    before, else the plain close. hm_close_changed: the worn record or its shown state differs between the start and the end of the close, or a
    replayed toggle was asked. hm_close_local: the value for the local: unchanged gives w20; changed keeps a different local, else any other value. */
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)   /* the HSML builds (both variants); the Lichii build has no close-sound hook */
 int hm_close_changed(int before_item, int before_shown, int after_item, int after_shown, int tap_asked);
 uint32_t hm_close_local(int changed, uint32_t local, uint32_t w20);
+#endif
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)   /* the HSML builds; the Lichii build cannot see another drawer open */
+/* The gate given to hm_input_step: 1 only in gameplay with no other Quick Select drawer (R, Hyrule Armory Sync's L, the boots drawer) open.
+   With 0 the step passes D-pad Up through whole (HM_PASS): the game's own repeat and release reach the other drawer. */
+int hm_gate(int gameplay, int other_open);
+int hm_other_open(int flag, uint32_t held, uint64_t now, uint64_t *last, uint64_t window);   /* the flag, valid while an opening button (L / R / ZL / ZR / D-pad Down; any pad) was seen in the last `window` */
+#endif
+#ifdef HM_QUICK_TOGGLE
 /* Quick Toggle: 1 when Up is held now but was already held in this controller's previous update, and no press is being tracked:
    not a new press (the game derives about three controllers from the main one an update later; they carry its Up). The module
    calls this before stepping and leaves such an update untouched. */
 int hm_up_not_new(const HmInput *s, uint32_t held, uint32_t prev);
+#endif
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)   /* the HSML build (both variants) reads the Happy Mask Shop's own schedule; the Lichii build does not */
 #define HM_SHOP_KEATON_OPEN 1u   /* GameData bool 0x19898D14 (the Castle Town gate guard opening) */
 #define HM_SHOP_TRUTH_DEMO  2u   /* GameData bool 3306404271 (the first Mask of Truth hand-over scene is playing) */
 uint32_t hm_shop_listed(int step, uint32_t flags, int32_t owed, uint32_t held);
+#endif
+#ifdef HM_QUICK_TOGGLE
 /* Amiibo masks (mask indices 8..10, bits 0x700 of the held / obtained words). "Obtained" = the game's own GameData bool
    IsGet.Armor_Child_Mask_Amiibo<n> (murmur3 of that name) reads true; "held" = in the pouch now. */
 #define HM_AMIIBO_FIRST 8

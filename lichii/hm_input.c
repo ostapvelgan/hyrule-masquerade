@@ -290,6 +290,8 @@ int hm_prompt_stale(int mode, int icon_ours, int label_ours) { return mode != HM
 int hm_prompt_restored(uint32_t cp) { return cp == 0xE054; }
 /* Hide the prompt (as Sync does) when we put the icon back and it is still not confirmed, or when a set failed to read back. */
 int hm_prompt_hide(int touched, uint32_t cp) { return touched && !hm_prompt_restored(cp); }
+#endif
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)
 /* The Happy Mask Shop's own schedule for the eight shop masks (shop-rule.md). step = the quest step index (0 NotReady, 1 Ready, 4 Step01,
    8 Step03, 12 Step05, 16 Step07, 18 Complete), -1 unknown; flags = HM_SHOP_*; owed = the Int 3472691999 (a shelf index), -1 none read;
    held = the masks held now (bit per mask, masks[] order: Keaton, Skull, Spooky, Bunny, Goron, Zora, Gerudo, Truth).
@@ -309,13 +311,15 @@ uint32_t hm_shop_listed(int step, uint32_t flags, int32_t owed, uint32_t held) {
 }
 #endif
 
-#ifdef HM_QUICK_TOGGLE
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)   /* the HSML builds (both variants); the Lichii build has no close-sound hook */
 /* The close sound (see hm_input.h): the same rule as Hyrule Armory Sync's drawer. */
 int hm_close_changed(int before_item, int before_shown, int after_item, int after_shown, int tap_asked) {
     return tap_asked || before_item != after_item || (before_shown != 0) != (after_shown != 0);
 }
 uint32_t hm_close_local(int changed, uint32_t local, uint32_t w20) { return changed ? (local != w20 ? local : w20 ^ 1u) : w20; }
+#endif
 
+#ifdef HM_QUICK_TOGGLE
 HmRelSound hm_release_sound(int rc, int item, int a_is_item, int changed) {
     HmRelSound r = { HM_RS_DOUBLE, 0, 0 };
     if (!changed || a_is_item) { r.act = HM_RS_PLAIN; return r; }
@@ -351,5 +355,13 @@ int hm_hop_step(int64_t due_ns, int64_t now_ns, int back) {
     if (now_ns < due_ns) return HM_HOP_WAIT;
     if (now_ns - due_ns > HM_HOP_HOLD_NS) return HM_HOP_DROP;
     return back ? HM_HOP_FIRE : HM_HOP_WAIT;
+}
+#endif
+
+#if defined(HM_QUICK_TOGGLE) || defined(HHS_RUNTIME)
+int hm_gate(int gameplay, int other_open) { return gameplay && !other_open; }
+int hm_other_open(int flag, uint32_t held, uint64_t now, uint64_t *last, uint64_t window) {
+    if (held & ((0xFu << 12) | (1u << 17))) *last = now;
+    return flag && *last && now >= *last && now - *last <= window;
 }
 #endif
